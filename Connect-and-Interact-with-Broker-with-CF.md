@@ -8,6 +8,7 @@ bosh int creds.yml --path /blockhead_broker_password
 bosh -d blockhead vms
 ```
 1. Register the broker with the name blockhead
+
 **Note** You must have the right permissions to run this command. Admin or Manager level.
 ```
 cf create-service-broker blockhead admin <password> <url>

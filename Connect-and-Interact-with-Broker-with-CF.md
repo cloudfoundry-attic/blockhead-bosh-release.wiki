@@ -3,17 +3,17 @@
 ```
 bosh int creds.yml --path /blockhead_broker_password
 ```
-1. Find the url of the broker. 
+2. Find the url of the broker. 
 ```
 bosh -d blockhead vms
 ```
-1. Register the broker with the name blockhead
+3. Register the broker with the name blockhead
 
 **Note** You must have the right permissions to run this command. Admin or Manager level.
 ```
 cf create-service-broker blockhead admin <password> <url>
 ```
-1. Enable access to the services. The following will enable access to all orgs and spaces
+4. Enable access to the services. The following will enable access to all orgs and spaces
 ```
 cf enable-service-access eth
 ```
@@ -23,7 +23,7 @@ cf enable-service-access eth
 ```
 cf create-service eth geth-dev myEth
 ```
-1. Bind service to an app
+2. Bind service to an app
 ```
 cf bind-service <app-name> myEth -c '{"contract_url":"https://raw.githubusercontent.com/swetharepakula/blockhead-broker-demo/master/poll.sol"}'
 ```
@@ -33,7 +33,7 @@ cf bind-service <app-name> myEth -c '{"contract_url":"https://raw.githubusercont
 ```
 cf unbind-service <app-name> myEth
 ```
-1. Deprovision the service
+2. Deprovision the service
 ```
 cf delete-service myEth
 ```
